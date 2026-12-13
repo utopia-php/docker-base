@@ -10,4 +10,7 @@ rules:
   # If the amount of wasted space makes up for X% or more of the image, mark as failed.
   # Note: the base image layer is NOT included in the total image size.
   # Expressed as a ratio between 0-1; fails if the threshold is met or crossed.
-  highestUserWastedPercent: 0.10
+  # The final stage's `apk upgrade` replaces files that the php image already ships (libcrypto alone
+  # is 10 MB), and each replaced file counts as wasted twice. That is the point of the upgrade, so
+  # this allows for it; highestWastedBytes still caps the absolute amount.
+  highestUserWastedPercent: 0.15
